@@ -53,13 +53,22 @@ The API runs at http://127.0.0.1:8000 and the Swagger docs at `/docs`.
 curl -X POST http://127.0.0.1:8000/analyze -H "Content-Type: application/json" -d "{\"url\": \"https://example.com\"}"
 ```
 
+## Limits
+
+- Only http and https URLs are accepted.
+- Private and metadata addresses are blocked.
+- Fetched pages are capped at 1 MB.
+- The analysis API allows 8 requests per minute.
+- Visual analysis stays off unless `ENABLE_VISUAL=1`.
+- CI runs `tests/test_guards.py`.
+- `test_kullanim.py` is manual and fails when the expected class does not match.
+
 ## Project structure
 
 ```
 backend/             API and analysis engine (FastAPI)
 frontend_extension/  Chrome extension (Manifest V3)
-site/                Web interface source
-docs/                Published GitHub Pages site
+site/                Web interface (index.html and app.js)
 data/                Sample datasets
 ```
 

@@ -53,13 +53,22 @@ API http://127.0.0.1:8000 adresinde, Swagger dokümanı `/docs` altında çalı�
 curl -X POST http://127.0.0.1:8000/analyze -H "Content-Type: application/json" -d "{\"url\": \"https://example.com\"}"
 ```
 
+## Sınırlar
+
+- Yalnızca http ve https adresleri kabul edilir.
+- Özel ve metadata adresleri engellenir.
+- İndirilen sayfa 1 MB ile sınırlıdır.
+- Analiz API'si dakikada 8 isteğe izin verir.
+- Görsel analiz `ENABLE_VISUAL=1` olmadıkça kapalıdır.
+- CI `tests/test_guards.py` dosyasını çalıştırır.
+- `test_kullanim.py` elle çalıştırılır ve beklenen sınıf eşleşmezse başarısız olur.
+
 ## Proje yapısı
 
 ```
 backend/             API ve analiz motoru (FastAPI)
 frontend_extension/  Chrome eklentisi (Manifest V3)
-site/                Web arayüzü kaynağı
-docs/                Yayındaki GitHub Pages sitesi
+site/                Web arayüzü (index.html ve app.js)
 data/                Örnek veri setleri
 ```
 
