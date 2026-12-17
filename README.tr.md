@@ -69,4 +69,4 @@ Python, FastAPI, Uvicorn, Pydantic, Requests, BeautifulSoup, python-whois, Pillo
 
 ## Emeği geçenler
 
-TÜBİTAK 2204-A kapsamında lise öğrencileriyle geliştirildi. Danışman ve geliştirici: Oğuzhan Bilir.
+Geliştirici: Oğuzhan Bilir. TÜBİTAK 2204-A · Adana bölge 2.liği (Şubat 2026).

@@ -16,6 +16,8 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from url_guard import UrlRejected, assert_public_http_url, open_public_url
+
 try:
     import whois
 except ImportError:
@@ -1005,6 +1007,7 @@ def technical_analysis(url: str, brand_data: List[Dict[str, Any]]) -> List[Analy
             host = parsed.hostname or domain
             port = parsed.port or 443
             
+            assert_public_http_url(f"{parsed.scheme}://{host}")
             try:
                 context = ssl_module.create_default_context()
                 with socket.create_connection((host, port), timeout=5) as sock:
@@ -1034,7 +1037,7 @@ def technical_analysis(url: str, brand_data: List[Dict[str, Any]]) -> List[Analy
                             ssl_risk = max(ssl_risk, 0.8)
                             ssl_detail += " Self-signed sertifika tespit edildi (şüpheli)."
                         
-            except (socket.timeout, socket.gaierror, ssl_module.SSLError, Exception) as e:
+            except (socket.timeout, socket.gaierror, ssl_module.SSLError, OSError) as e:
                 ssl_risk = 0.6
                 ssl_detail = f"SSL sertifika kontrolü yapılamadı: {str(e)[:50]}"
         else:
@@ -1058,6 +1061,7 @@ def technical_analysis(url: str, brand_data: List[Dict[str, Any]]) -> List[Analy
         visited_urls = set([url])
         start_time = time.time()
         max_redirect_time = 8
+        assert_public_http_url(url)
         try:
             response = requests.head(url, timeout=3, allow_redirects=False)
         except Exception:
@@ -1106,7 +1110,12 @@ def technical_analysis(url: str, brand_data: List[Dict[str, Any]]) -> List[Analy
                     
                     visited_urls.add(current_url)
                     redirect_chain.append(current_url)
-                    
+                    try:
+                        assert_public_http_url(current_url)
+                    except UrlRejected as exc:
+                        LOGGER.warning("Yönlendirme hedefi reddedildi: %s", exc)
+                        break
+
                     try:
                         try:
                             response = requests.head(current_url, timeout=2, allow_redirects=False)
@@ -1175,8 +1184,20 @@ def linguistic_analysis(url: str) -> List[AnalysisSignal]:
     domain = get_domain(url)
 
     try:
-        response = requests.get(url, timeout=5, stream=True)
+        response = open_public_url(url, timeout=5)
         response.raise_for_status()
+    except UrlRejected as exc:
+        LOGGER.warning("Dilsel analiz adresi reddedildi: %s", exc)
+        signals.append(
+            AnalysisSignal(
+                name="icerik_indirme",
+                value=False,
+                weight=1.0,
+                risk_score=0.5,
+                details=str(exc),
+            )
+        )
+        return signals
     except requests.RequestException as exc:
         LOGGER.warning("Metin analizi için içerik alınamadı: %s", exc)
         signals.append(
@@ -1274,6 +1295,7 @@ def setup_webdriver(preferred: str = "chrome"):
 
 
 def capture_screenshot(url: str, output_path: str) -> bool:
+    assert_public_http_url(url)
     if webdriver is None:
         LOGGER.warning("Selenium mevcut değil, ekran görüntüsü alınamadı.")
         return False
@@ -1721,7 +1743,8 @@ def is_trusted_domain(url: str) -> bool:
         return False
 
 
-def analyze_url(url: str, include_visual: bool = True) -> Dict[str, Any]:
+def analyze_url(url: str, include_visual: bool = False) -> Dict[str, Any]:
+    assert_public_http_url(url)
     is_trusted = is_trusted_domain(url)
     LOGGER.info(f"Domain kontrolü: {url} -> is_trusted={is_trusted}")
     if is_trusted:

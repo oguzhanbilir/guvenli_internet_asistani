@@ -96,8 +96,8 @@ def test_url_analysis(base_url, test_urls):
                     success = True
                     message = f"Şüpheli site tespit edildi"
                 else:
-                    success = True  # Analiz çalıştı, sonuç beklenen olmayabilir
-                    message = f"Analiz tamamlandı (beklenen: {expected_type})"
+                    success = False
+                    message = f"Sonuç beklenenle uyuşmadı (beklenen: {expected_type}, puan: {guven_puani})"
                 
                 print_result(f"Analiz ({url[:50]}...)", success, message, {
                     "Güven Puanı": guven_puani,
@@ -108,7 +108,7 @@ def test_url_analysis(base_url, test_urls):
                 
                 results.append({
                     'url': url,
-                    'success': True,
+                    'success': success,
                     'guven_puani': guven_puani,
                     'karar': karar,
                     'elapsed_time': elapsed_time

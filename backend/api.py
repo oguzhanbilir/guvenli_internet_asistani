@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import sys
 from typing import Any, Dict, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl
 
@@ -53,10 +54,13 @@ logging.basicConfig(
 
 LOGGER = logging.getLogger("guvenli_internet_asistani.api")
 
+from rate_limit import enforce_rate_limit
+from url_guard import UrlRejected, assert_public_http_url
+
 
 class AnalyzeRequest(BaseModel):
     url: HttpUrl
-    include_visual: Optional[bool] = True
+    include_visual: Optional[bool] = False
 
 
 class AnalyzeResponse(BaseModel):
@@ -94,8 +98,10 @@ def create_app() -> FastAPI:
     )
 
     @app.post("/analyze", response_model=AnalyzeResponse)
-    async def analyze(request: AnalyzeRequest) -> AnalyzeResponse:
+    async def analyze(request: AnalyzeRequest, http_request: Request) -> AnalyzeResponse:
         from urllib.parse import urlparse
+        client = http_request.client.host if http_request.client else "unknown"
+        enforce_rate_limit(client)
         url_str = str(request.url)
         # Site ve uzantı aynı sonucu alsın: tek biçim (trailing slash, host küçük)
         parsed = urlparse(url_str)
@@ -105,22 +111,20 @@ def create_app() -> FastAPI:
         url_normalized = f"{parsed.scheme or 'https'}://{netloc}{path}"
         if parsed.query:
             url_normalized += "?" + parsed.query
+        try:
+            assert_public_http_url(url_normalized)
+        except UrlRejected as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        visual = bool(request.include_visual) and os.environ.get("ENABLE_VISUAL", "").lower() in ("1", "true", "yes")
         LOGGER.info("URL analizi başlatıldı: %s", url_normalized)
         try:
-            result = analyze_url(url_normalized, include_visual=request.include_visual)
+            result = await asyncio.to_thread(analyze_url, url_normalized, visual)
             LOGGER.info("Analiz tamamlandı. Güven puanı: %s", result.get("guven_puani"))
-        except Exception as exc:
-            import traceback
-            error_msg = str(exc)
-            error_type = type(exc).__name__
-            LOGGER.error("Analiz hatası: %s (%s)", error_type, error_msg)
-            detail_msg = f"Analiz hatası: {error_type}"
-            if error_msg:
-                detail_msg += f" - {error_msg[:200]}"
-            raise HTTPException(
-                status_code=500,
-                detail=detail_msg,
-            ) from exc
+        except UrlRejected as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except Exception:
+            LOGGER.exception("Analiz hatası")
+            raise HTTPException(status_code=502, detail="Analiz tamamlanamadı.")
 
         response_payload = {
             "url": request.url,
@@ -238,7 +242,7 @@ if __name__ == "__main__":
         print("Bu pencereyi kapatmak için Enter tuşuna basın...")
         try:
             input()
-        except:
+        except (EOFError, KeyboardInterrupt):
             import time
             time.sleep(5)
 

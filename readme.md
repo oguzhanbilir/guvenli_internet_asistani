@@ -69,4 +69,4 @@ Python, FastAPI, Uvicorn, Pydantic, Requests, BeautifulSoup, python-whois, Pillo
 
 ## Credits
 
-Built with high school students for TÜBİTAK 2204-A. Advisor and developer: Oğuzhan Bilir.
+Developer: Oğuzhan Bilir. TÜBİTAK 2204-A · Adana regional, 2nd place (Feb 2026).
