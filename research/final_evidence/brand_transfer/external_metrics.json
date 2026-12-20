@@ -1,0 +1,349 @@
+{
+  "scope": "triple",
+  "n": 327,
+  "source": [
+    "Zenodo8041387"
+  ],
+  "models_frozen_sha256": {
+    "brand": "07ace463a50fec76776af8081c282a3bc3acbeddc6a723cbd849ce43d0ce40ee",
+    "mixed": "6b3f160bc0cc3643fd639892b82d1f540ef73a64efc79f60b0ea470f18d27470"
+  },
+  "results": {
+    "established_V4": {
+      "n": 327,
+      "tn": 189,
+      "fp": 84,
+      "fn": 8,
+      "tp": 46,
+      "accuracy": 0.7186544342507645,
+      "balanced_accuracy": 0.7720797720797721,
+      "precision": 0.35384615384615387,
+      "recall": 0.8518518518518519,
+      "specificity": 0.6923076923076923,
+      "f1": 0.5,
+      "roc_auc": 0.8498168498168497,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.667596402845781,
+          0.7646347948696832
+        ],
+        "recall": [
+          0.7339988471639449,
+          0.9229693686239451
+        ],
+        "specificity": [
+          0.6352061459243511,
+          0.7440723062528819
+        ]
+      },
+      "threshold": 0.44999999999999996
+    },
+    "V7_DH": {
+      "n": 327,
+      "tn": 175,
+      "fp": 98,
+      "fn": 7,
+      "tp": 47,
+      "accuracy": 0.6788990825688074,
+      "balanced_accuracy": 0.7556980056980057,
+      "precision": 0.32413793103448274,
+      "recall": 0.8703703703703703,
+      "specificity": 0.6410256410256411,
+      "f1": 0.4723618090452261,
+      "roc_auc": 0.8720662053995387,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.6264681562461679,
+          0.7271755509755756
+        ],
+        "recall": [
+          0.755782697776306,
+          0.9357627925267362
+        ],
+        "specificity": [
+          0.5825279322166189,
+          0.6956095993800188
+        ]
+      },
+      "threshold": 0.4750000000000002
+    },
+    "Phish360_DH": {
+      "n": 327,
+      "tn": 252,
+      "fp": 21,
+      "fn": 8,
+      "tp": 46,
+      "accuracy": 0.9113149847094801,
+      "balanced_accuracy": 0.8874643874643875,
+      "precision": 0.6865671641791045,
+      "recall": 0.8518518518518519,
+      "specificity": 0.9230769230769231,
+      "f1": 0.7603305785123967,
+      "roc_auc": 0.9404422737756071,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.8755355223251106,
+          0.9375427447060777
+        ],
+        "recall": [
+          0.7339988471639449,
+          0.9229693686239451
+        ],
+        "specificity": [
+          0.8852728653740566,
+          0.9491397294158562
+        ]
+      },
+      "threshold": 0.4749999999999999
+    },
+    "mixed_DH": {
+      "n": 327,
+      "tn": 217,
+      "fp": 56,
+      "fn": 4,
+      "tp": 50,
+      "accuracy": 0.8165137614678899,
+      "balanced_accuracy": 0.8603988603988604,
+      "precision": 0.4716981132075472,
+      "recall": 0.9259259259259259,
+      "specificity": 0.7948717948717948,
+      "f1": 0.625,
+      "roc_auc": 0.933862433862434,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.7709688449259191,
+          0.8547084832356271
+        ],
+        "recall": [
+          0.8244588416140041,
+          0.9708184722344945
+        ],
+        "specificity": [
+          0.7430388016909583,
+          0.8385214916474658
+        ]
+      },
+      "threshold": 0.44999999999999996
+    },
+    "Phish360_visual": {
+      "n": 327,
+      "tn": 116,
+      "fp": 157,
+      "fn": 7,
+      "tp": 47,
+      "accuracy": 0.4984709480122324,
+      "balanced_accuracy": 0.6476393976393976,
+      "precision": 0.23039215686274508,
+      "recall": 0.8703703703703703,
+      "specificity": 0.4249084249084249,
+      "f1": 0.3643410852713178,
+      "roc_auc": 0.7573599240265907,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.44461136474324586,
+          0.5523660394685341
+        ],
+        "recall": [
+          0.755782697776306,
+          0.9357627925267362
+        ],
+        "specificity": [
+          0.3677108195357888,
+          0.48418997532833924
+        ]
+      },
+      "threshold": 0.44999999999999996
+    },
+    "Phish360_three": {
+      "n": 327,
+      "tn": 249,
+      "fp": 24,
+      "fn": 8,
+      "tp": 46,
+      "accuracy": 0.9021406727828746,
+      "balanced_accuracy": 0.881969881969882,
+      "precision": 0.6571428571428571,
+      "recall": 0.8518518518518519,
+      "specificity": 0.9120879120879121,
+      "f1": 0.7419354838709677,
+      "roc_auc": 0.9393569393569394,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.8651159637393988,
+          0.9298267285624691
+        ],
+        "recall": [
+          0.7339988471639449,
+          0.9229693686239451
+        ],
+        "specificity": [
+          0.8725271036905295,
+          0.9402124366892557
+        ]
+      },
+      "threshold": 0.4749999999999999
+    },
+    "mixed_three": {
+      "n": 327,
+      "tn": 199,
+      "fp": 74,
+      "fn": 3,
+      "tp": 51,
+      "accuracy": 0.764525993883792,
+      "balanced_accuracy": 0.8366910866910866,
+      "precision": 0.408,
+      "recall": 0.9444444444444444,
+      "specificity": 0.7289377289377289,
+      "f1": 0.5698324022346368,
+      "roc_auc": 0.9333197666531001,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.7156315323448658,
+          0.8072775390171995
+        ],
+        "recall": [
+          0.848927856818342,
+          0.9809267315453085
+        ],
+        "specificity": [
+          0.6733031823332547,
+          0.7782187845444037
+        ]
+      },
+      "threshold": 0.44999999999999996
+    },
+    "brand_fixed": {
+      "n": 327,
+      "tn": 249,
+      "fp": 24,
+      "fn": 8,
+      "tp": 46,
+      "accuracy": 0.9021406727828746,
+      "balanced_accuracy": 0.881969881969882,
+      "precision": 0.6571428571428571,
+      "recall": 0.8518518518518519,
+      "specificity": 0.9120879120879121,
+      "f1": 0.7419354838709677,
+      "roc_auc": 0.9393569393569394,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.8651159637393988,
+          0.9298267285624691
+        ],
+        "recall": [
+          0.7339988471639449,
+          0.9229693686239451
+        ],
+        "specificity": [
+          0.8725271036905295,
+          0.9402124366892557
+        ]
+      },
+      "threshold": 0.4749999999999999
+    },
+    "brand_recalibrated": {
+      "n": 327,
+      "tn": 249,
+      "fp": 24,
+      "fn": 8,
+      "tp": 46,
+      "accuracy": 0.9021406727828746,
+      "balanced_accuracy": 0.881969881969882,
+      "precision": 0.6571428571428571,
+      "recall": 0.8518518518518519,
+      "specificity": 0.9120879120879121,
+      "f1": 0.7419354838709677,
+      "roc_auc": 0.9393569393569394,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.8651159637393988,
+          0.9298267285624691
+        ],
+        "recall": [
+          0.7339988471639449,
+          0.9229693686239451
+        ],
+        "specificity": [
+          0.8725271036905295,
+          0.9402124366892557
+        ]
+      },
+      "threshold": 0.4750000000000002
+    },
+    "brand_base_calibrated": {
+      "n": 327,
+      "tn": 249,
+      "fp": 24,
+      "fn": 8,
+      "tp": 46,
+      "accuracy": 0.9021406727828746,
+      "balanced_accuracy": 0.881969881969882,
+      "precision": 0.6571428571428571,
+      "recall": 0.8518518518518519,
+      "specificity": 0.9120879120879121,
+      "f1": 0.7419354838709677,
+      "roc_auc": 0.9393569393569394,
+      "95pct_Wilson": {
+        "accuracy": [
+          0.8651159637393988,
+          0.9298267285624691
+        ],
+        "recall": [
+          0.7339988471639449,
+          0.9229693686239451
+        ],
+        "specificity": [
+          0.8725271036905295,
+          0.9402124366892557
+        ]
+      },
+      "threshold": 0.4750000000000002
+    }
+  },
+  "paired": {
+    "mixed_three": {
+      "gain": 7,
+      "loss": 52,
+      "p_exact": 1.3589917802203644e-09
+    },
+    "brand_fixed": {
+      "gain": 0,
+      "loss": 0,
+      "p_exact": 1.0
+    },
+    "brand_recalibrated": {
+      "gain": 0,
+      "loss": 0,
+      "p_exact": 1.0
+    }
+  },
+  "brand": {
+    "annotated_phish": 54,
+    "supported_annotated": 21,
+    "accepted": 5,
+    "accepted_correct": 3,
+    "selective_precision": 0.6,
+    "known_accepted": 3,
+    "known_coverage": 0.14285714285714285,
+    "unsupported_annotated": 33,
+    "unsupported_accepted": 2,
+    "benign_count": 273,
+    "benign_mismatch_signal_count": 1,
+    "brand_display_gate": false
+  },
+  "brand_signal_diagnostic": {
+    "signal_total": 6,
+    "base_FN": 8,
+    "base_FN_with_signal": 0,
+    "benign_signal": 1
+  },
+  "mixed_gate": {
+    "matched_n_ge_1000": false,
+    "absolute_targets": false,
+    "no_recall_spec_decrease": false,
+    "paired_gain": false
+  },
+  "mixed_release_pass": false,
+  "brand_risk_weight": 0,
+  "notes": "Brand labels only used for evaluation; mismatch counts not proof. Thresholds frozen before scoring."
+}
