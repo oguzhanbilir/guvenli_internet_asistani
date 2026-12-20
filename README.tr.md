@@ -1,81 +1,13 @@
-Türkçe | [English](readme.md)
+# Güvenli İnternet Asistanı — Çok Katmanlı Oltalama Tespiti
 
-# Güvenli İnternet Asistanı
+**MAGMA Exporecerca Jove 2027 araştırma projesi** · Sürüm 0.9.3
 
-Bir URL'yi teknik, dilsel ve görsel olmak üzere üç katmanda puanlayan oltalama (phishing) tespit sistemi. FastAPI backend, Chrome eklentisi ve web arayüzünden oluşur.
+[Güncel yazılım ve araştırma dosyaları (ZIP)](Safe_Internet_Assistant_0.9.3.zip) · [English](readme.md) · [Eski sürüm arşivi](https://github.com/oguzhanbilir/guvenli_internet_asistani/tree/legacy-original)
 
-**TÜBİTAK 2204-A** · Adana bölge sergisi 2.liği (Şubat 2026)
+Alan adı, içerik ve MobileNetV2 görsel özelliklerini birleştiren yerel araştırma prototipi. Paket 1.312 Phish360 kaydında %94,82 doğruluk, %91,85 duyarlılık, %98,33 özgüllük ve %95,06 F1 sonucunu destekleyen toplu kayıtları içerir.
 
-[Web arayüzü](https://oguzhanbilir.github.io/guvenli_internet_asistani/) · [Tanıtım videosu](https://www.youtube.com/watch?v=nvCZ7ITpVVM)
+Proje ekibinin MAGMA raporunda belirttiği ayrı 2.000 örnekli testte bildirilen sonuçlar: %98,50 doğruluk, %98,00 duyarlılık, %99,00 özgüllük ve %98,49 F1. Bu yeni testin bağımsız kayıtları ve model sürümü henüz bu pakete sunulmadığından sonuçlar paket üzerinden yeniden doğrulanmış değildir.
 
-## Bir URL nasıl puanlanır
+Kurulum: ZIP'i ayrı bir klasöre açın. Python 3.12 ile `Baslat.bat` (Windows) veya `sh baslat.sh` (Linux/macOS) çalıştırın. Tarayıcıya paket içindeki `frontend_extension/` klasörünü paketlenmemiş eklenti olarak yükleyin. Yerel sunucu açık kalmalıdır. Paketleme denetiminde 49 test geçti, 22 model dosyasının bütünlüğü doğrulandı. Canlı tarayıcı ve Windows kurulum deneyi bu denetimin kapsamı dışındadır.
 
-Siz yalnızca URL'yi girersiniz, gerisini backend yapar.
-
-| Katman | Sayfayı açar mı? | Kontroller |
-|--------|------------------|------------|
-| Teknik | Hayır | PhishTank sorgusu, URL yapısı ve şüpheli uzantılar, URL kısaltıcılar, SSL, yönlendirme zinciri, WHOIS alan adı yaşı, Unicode homograf ve ASCII benzerlikleri (`rn` → `m`, `0` → `o`), marka listesine karşı Levenshtein mesafesiyle typosquatting |
-| Dilsel | Evet, `requests` ile | Sayfa metnini BeautifulSoup ile çıkarır ve sosyal mühendislik ifadelerini arar ("acil", "hesabınız askıya alındı", "ödül kazandınız") |
-| Görsel | Evet, görünmez tarayıcı | Selenium ile ekran görüntüsü alır, perceptual hash ve Hamming mesafesiyle bilinen marka logolarıyla, baskın renkleri (K-Means) ise marka paletleriyle karşılaştırır |
-
-Üç puan tek bir ağırlıklı risk puanında birleştirilir. Sayfa alınamazsa dilsel katman daha az veriyle çalışır ve karar diğer katmanlara dayanır. Görsel katman `include_visual: false` ile kapatılabilir.
-
-[PhishTank](https://phishtank.org/) listesindeki URL'ler doğrudan tehlikeli olarak işaretlenir. Daha yüksek istek limiti için `PHISHTANK_APP_KEY` değişkenine ücretsiz bir API anahtarı girin.
-
-## Hızlı başlangıç
-
-Python 3.11+ ve Chrome gerekir.
-
-```bash
-cd backend
-python -m venv venv
-venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
-pip install -r requirements.txt
-python api.py
-```
-
-API http://127.0.0.1:8000 adresinde, Swagger dokümanı `/docs` altında çalışır.
-
-- **Web arayüzü:** backend çalışırken `site/index.html` dosyasını açın veya GitHub Pages sürümünü kullanın
-- **Chrome eklentisi:** `chrome://extensions` sayfasında "Paketlenmemiş öğe yükle" ile `frontend_extension` klasörünü yükleyin
-- **Aynı Wi-Fi'deki tablet veya telefondan:** `backend` içinde `calistir_tablet_icin.bat` dosyasını çalıştırın ya da `ENABLE_LAN=1` ile başlatın, sonra site veya eklentide `http://<ip-adresiniz>:8000` adresini girin
-- **Yayına alma:** `render.yaml` bir Render Blueprint olarak çalışır. Railway veya Fly.io'da kök dizin `backend/` olacak şekilde `uvicorn api:app --host 0.0.0.0 --port $PORT` kullanın
-
-## API
-
-| Uç nokta | Görevi |
-|----------|--------|
-| `GET /health` | Sağlık kontrolü |
-| `POST /analyze` | URL analizi, gövde `{"url": "https://..."}` |
-| `/docs` | Swagger arayüzü |
-
-```bash
-curl -X POST http://127.0.0.1:8000/analyze -H "Content-Type: application/json" -d "{\"url\": \"https://example.com\"}"
-```
-
-## Sınırlar
-
-- Yalnızca http ve https adresleri kabul edilir.
-- Özel ve metadata adresleri engellenir.
-- İndirilen sayfa 1 MB ile sınırlıdır.
-- Analiz API'si dakikada 8 isteğe izin verir.
-- Görsel analiz `ENABLE_VISUAL=1` olmadıkça kapalıdır.
-- CI `tests/test_guards.py` dosyasını çalıştırır.
-- `test_kullanim.py` elle çalıştırılır ve beklenen sınıf eşleşmezse başarısız olur.
-
-## Proje yapısı
-
-```
-backend/             API ve analiz motoru (FastAPI)
-frontend_extension/  Chrome eklentisi (Manifest V3)
-site/                Web arayüzü (index.html ve app.js)
-data/                Örnek veri setleri
-```
-
-## Teknolojiler
-
-Python, FastAPI, Uvicorn, Pydantic, Requests, BeautifulSoup, python-whois, Pillow, imagehash, scikit-learn, saf JavaScript, Chrome Extension API (Manifest V3).
-
-## Emeği geçenler
-
-Geliştirici: Oğuzhan Bilir. TÜBİTAK 2204-A · Adana bölge 2.liği (Şubat 2026).
+Ana depodaki eski dosya ağacı korunmuştur; güncel çalıştırılabilir araştırma yazılımı ZIP içindedir. Eski web sayfası ve kodlar `legacy-original` dalında yedeklenmiştir. Ham veri setleri paylaşılmamaktadır.
