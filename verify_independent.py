@@ -73,7 +73,8 @@ def audit(predictions, train_groups, dev_groups, model_file):
         "group_counts": {"train": len(train), "development": len(dev), "test": len(test_groups)},
         "group_overlap_counts": overlaps,
         "supplied_groups_disjoint": not any(overlaps.values()),
-        "matches_reported_confusion_counts": counts == {"tp":980, "tn":990, "fp":10, "fn":20},
+        "reference_experiment": "Phish360 held-out three-layer fusion (n=1312)",
+        "matches_reported_confusion_counts": counts == {"tp":654, "tn":590, "fp":10, "fn":58},
         "sha256": {k: sha256(v) for k,v in (("predictions",predictions),("train_groups",train_groups),
                                            ("dev_groups",dev_groups),("model_file",model_file))},
         "limitations": [
