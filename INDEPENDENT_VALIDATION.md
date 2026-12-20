@@ -1,6 +1,6 @@
 # Independent evaluation evidence
 
-This document specifies the files needed to reproduce the separate evaluation reported in the MAGMA submission. It does not certify that the experiment has been independently reproduced.
+This document specifies the files needed to reproduce the held-out Phish360 evaluation and external Zenodo/PhreshPhish evaluations reported in the final MAGMA submission. It does not certify that the experiment has been independently reproduced.
 
 ## Required evidence
 | File / artefact | Requirement |
@@ -24,6 +24,6 @@ python verify_independent.py --predictions predictions.csv \
   --model-file path/to/frozen_model.json --output independent_audit.json
 ```
 
-The standard-library script rejects missing/duplicate sample IDs and non-binary labels, checks supplied domain overlap, recomputes accuracy, recall, specificity, precision, F1 and Wilson confidence interval, and records SHA-256 hashes of the supplied inputs. The report also checks whether the observed confusion counts match the submission's stated counts, without forcing them to match.
+The standard-library script rejects missing/duplicate sample IDs and non-binary labels, checks supplied domain overlap, recomputes accuracy, recall, specificity, precision, F1 and Wilson confidence interval, and records SHA-256 hashes of the supplied inputs. The report also checks whether the observed confusion counts match the final report’s Phish360 three-layer fusion counts (TP 654, TN 590, FP 10, FN 58; n = 1,312), without forcing them to match.
 
 A matching aggregate is not alone proof of a valid experiment. Reproduce inference using the supplied frozen model and authorised test data; confirm label provenance, time of model freezing, feature pipeline, leakage checks and all exclusions. An independent evaluator must inspect the source records and rerun the exact model. Do not change labels, thresholds or the test split to obtain particular numbers.
