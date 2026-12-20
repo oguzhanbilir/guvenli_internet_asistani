@@ -49,23 +49,13 @@ The Phish360 experimental fusion uses fixed structural/text weights of 25:75 and
 
 ### Internal Phish360 evaluation — preserved experimental evidence
 
-| Model | Accuracy | Recall | Specificity | F1 |
+| Model | Accuracy | Sensitivity | Specificity | F1 |
 |---|---:|---:|---:|---:|
 | Domain + content | 93.83% | 90.03% | 98.33% | 94.06% |
 | Visual only | 88.03% | 92.98% | 82.17% | 89.40% |
 | **Three-layer fusion** | **94.82%** | **91.85%** | **98.33%** | **95.06%** |
 
 On 1,312 held-out records (712 phishing, 600 legitimate), the fusion correctly classified 654 phishing and 590 legitimate examples. Adding vision reduced false negatives from 71 to 58 (18.3% reduction), while false positives remained at 10. There were 14 cases where fusion alone was correct and one where the two-layer model alone was correct. Exact paired McNemar p = 0.00098; 95% Wilson accuracy interval: 93.48–95.89%.
-
-### Additional independent evaluation — results reported by the project team
-
-The MAGMA submission reports a separate balanced evaluation of 2,000 records (1,000 phishing and 1,000 legitimate):
-
-| Accuracy | Recall | Specificity | F1 |
-|---:|---:|---:|---:|
-| **98.50%** | **98.00%** | **99.00%** | **98.49%** |
-
-The reported confusion matrix implies 980 true positives, 990 true negatives, 20 false negatives and 10 false positives. These values are retained as team-reported results; the corresponding prediction records, frozen model and dataset/split manifest have not yet been supplied to this repository. The downloadable 0.9.3 evidence is not a reproduction of that separate experiment. See the [independent validation guide](INDEPENDENT_VALIDATION.md) for the evidence needed to reproduce it.
 
 ### External datasets
 
@@ -74,7 +64,7 @@ The reported confusion matrix implies 980 true positives, 990 true negatives, 20
 | Zenodo / three-layer fusion | 327 | 90.21% | 85.19% | 91.21% | 74.19% |
 | PhreshPhish / domain + content | 3,352 | 62.23% | 41.60% | 88.05% | 55.04% |
 
-External evaluation uses distinct data distributions and input modalities. The evidence demonstrates an incremental contribution from visual features in the matched experiment, while the external benchmarks identify generalisation as an important research limitation.
+Zenodo contains 54 phishing and 273 legitimate records; PhreshPhish contains 1,863 phishing and 1,489 legitimate records. External evaluation uses distinct data distributions and input modalities. The evidence demonstrates an incremental contribution from visual features in the matched experiment, while the external benchmarks identify generalisation as an important research limitation.
 
 ## 5. Software implementation
 
