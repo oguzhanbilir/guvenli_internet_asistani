@@ -1626,6 +1626,14 @@ body::before {
     color: #fff;
     text-decoration: underline;
 }
+.footer-competitions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
 .footer-bottom {
     max-width: 1400px;
     margin: 24px auto 0;
